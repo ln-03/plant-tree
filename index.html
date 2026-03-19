@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<style>
+body{font-family:sans-serif;margin:0}
+#tree{width:100%;height:80vh}
+.node circle{fill:#69b3a2;cursor:pointer}
+.node text{font-size:12px;cursor:pointer}
+.link{fill:none;stroke:#ccc}
+img{max-width:220px;margin:5px}
+</style>
+</head>
+<body>
+
+<div id="tree"></div>
+<div id="viewer">Click species</div>
+
+<script>
+
+const data = {"name":"Plants","children":[{"name":"Liliopsida","children":[{"name":"Liliales","children":[{"name":"Colchicaceae","children":[{"name":"Colchicum","children":[{"name":"Colchicum autumnale"}]}]}]},{"name":"Poales","children":[{"name":"Cyperaceae","children":[{"name":"Carex","children":[{"name":"Carex acutiformis"},{"name":"Carex caryophyllea"},{"name":"Carex flacca"},{"name":"Carex hirta"},{"name":"Carex muricata_aggr."}]}]},{"name":"Juncaceae","children":[{"name":"Luzula","children":[{"name":"Luzula campestris"}]}]},{"name":"Poaceae","children":[{"name":"Agrostis","children":[{"name":"Agrostis capillaris"},{"name":"Agrostis stolonifera"}]},{"name":"Alopecurus","children":[{"name":"Alopecurus geniculatus"},{"name":"Alopecurus pratensis"}]},{"name":"Anthoxanthum","children":[{"name":"Anthoxanthum odoratum"}]},{"name":"Arrhenatherum","children":[{"name":"Arrhenatherum elatius"}]},{"name":"Briza","children":[{"name":"Briza media"}]},{"name":"Bromus","children":[{"name":"Bromus erectus"},{"name":"Bromus hordeaceus_aggr.incl_B_commutatus"},{"name":"Bromus inermis"},{"name":"Bromus sterilis"}]},{"name":"Calamagrostis","children":[{"name":"Calamagrostis canescens"}]},{"name":"Cynosurus","children":[{"name":"Cynosurus cristatus"}]},{"name":"Dactylis","children":[{"name":"Dactylis glomerata"}]},{"name":"Deschampsia","children":[{"name":"Deschampsia cespitosa"}]},{"name":"Elymus","children":[{"name":"Elymus repens"}]},{"name":"Festuca","children":[{"name":"Festuca arundinacea"},{"name":"Festuca ovina_aggr."},{"name":"Festuca pratensis"},{"name":"Festuca rubra_aggr."}]},{"name":"Festulolium","children":[{"name":"Festulolium loliaceum"}]},{"name":"Helictotrichon","children":[{"name":"Helictotrichon pratense"},{"name":"Helictotrichon pubescens"}]},{"name":"Holcus","children":[{"name":"Holcus lanatus"}]},{"name":"Lolium","children":[{"name":"Lolium multiflorum"},{"name":"Lolium perenne"}]},{"name":"Phalaris","children":[{"name":"Phalaris arundinacea"}]},{"name":"Phleum","children":[{"name":"Phleum pratense_aggr."}]},{"name":"Poa","children":[{"name":"Poa annua"},{"name":"Poa pratensis_aggr."},{"name":"Poa trivialis"}]},{"name":"Trisetum","children":[{"name":"Trisetum flavescens"}]}]}]}]},{"name":"Magnoliopsida","children":[{"name":"Apiales","children":[{"name":"Apiaceae","children":[{"name":"Aegopodium","children":[{"name":"Aegopodium podagraria"}]},{"name":"Anthriscus","children":[{"name":"Anthriscus sylvestris"}]},{"name":"Berula","children":[{"name":"Berula erecta"}]},{"name":"Carum","children":[{"name":"Carum carvi"}]},{"name":"Heracleum","children":[{"name":"Heracleum sphondylium"}]}]}]},{"name":"Asterales","children":[{"name":"Asteraceae","children":[{"name":"Achillea","children":[{"name":"Achillea millefolium_aggr."}]},{"name":"Arctium","children":[{"name":"Arctium minus"}]},{"name":"Bellis","children":[{"name":"Bellis perennis"}]},{"name":"Centaurea","children":[{"name":"Centaurea jacea"}]},{"name":"Cichorium","children":[{"name":"Cichorium intybus"}]},{"name":"Cirsium","children":[{"name":"Cirsium acaule"},{"name":"Cirsium arvense"},{"name":"Cirsium oleraceum"},{"name":"Cirsium vulgare"}]},{"name":"Crepis","children":[{"name":"Crepis biennis"}]},{"name":"Hieracium","children":[{"name":"Hieracium pilosella"}]},{"name":"Hypochaeris","children":[{"name":"Hypochaeris radicata"}]},{"name":"Leontodon","children":[{"name":"Leontodon autumnalis"},{"name":"Leontodon hispidus"}]},{"name":"Leucanthemum","children":[{"name":"Leucanthemum vulgare_aggr."}]},{"name":"Picris","children":[{"name":"Picris hieracioides"}]},{"name":"Taraxacum","children":[{"name":"Taraxacum sp"}]},{"name":"Tragopogon","children":[{"name":"Tragopogon pratensis"}]}]}]},{"name":"Boraginales","children":[{"name":"Boraginaceae","children":[{"name":"Symphytum","children":[{"name":"Symphytum officinale"}]}]}]},{"name":"Brassicales","children":[{"name":"Brassicaceae","children":[{"name":"Capsella","children":[{"name":"Capsella bursa-pastoris"}]},{"name":"Cardaminopsis","children":[{"name":"Cardaminopsis arenosa"}]}]}]},{"name":"Caryophyllales","children":[{"name":"Caryophyllaceae","children":[{"name":"Cerastium","children":[{"name":"Cerastium glomeratum"},{"name":"Cerastium holosteoides"},{"name":"Cerastium semidecandrum"}]},{"name":"Stellaria","children":[{"name":"Stellaria media"}]}]},{"name":"Polygonaceae","children":[{"name":"Bistorta","children":[{"name":"Bistorta officinalis"}]},{"name":"Persicaria","children":[{"name":"Persicaria amphibium"}]},{"name":"Rumex","children":[{"name":"Rumex acetosa"},{"name":"Rumex acetosella"},{"name":"Rumex obtusifolius"},{"name":"Rumex thyrsiflorus"}]}]}]},{"name":"Dipsacales","children":[{"name":"Caprifoliaceae","children":[{"name":"Knautia","children":[{"name":"Knautia arvensis"}]},{"name":"Valerianella","children":[{"name":"Valerianella locusta"}]}]}]},{"name":"Ericales","children":[{"name":"Primulaceae","children":[{"name":"Primula","children":[{"name":"Primula elatior/veris_aggr."}]}]}]},{"name":"Fabales","children":[{"name":"Fabaceae","children":[{"name":"Chamaespartium","children":[{"name":"Chamaespartium sagittale"}]},{"name":"Hippocrepis","children":[{"name":"Hippocrepis comosa"}]},{"name":"Lotus","children":[{"name":"Lotus corniculatus"}]},{"name":"Medicago","children":[{"name":"Medicago lupulina"},{"name":"Medicago sativa_aggr."}]},{"name":"Trifolium","children":[{"name":"Trifolium campestre/dubium_aggr."},{"name":"Trifolium pratense"},{"name":"Trifolium repens"}]},{"name":"Vicia","children":[{"name":"Vicia cracca_aggr."},{"name":"Vicia hirsuta"},{"name":"Vicia sativa_aggr."},{"name":"Vicia sepium"},{"name":"Vicia tetrasperma_aggr."}]}]}]},{"name":"Gentianales","children":[{"name":"Rubiaceae","children":[{"name":"Cruciata","children":[{"name":"Cruciata laevipes"}]},{"name":"Galium","children":[{"name":"Galium aparine"},{"name":"Galium mollugo_aggr."},{"name":"Galium verum"}]}]}]},{"name":"Geraniales","children":[{"name":"Geraniaceae","children":[{"name":"Erodium","children":[{"name":"Erodium cicutarium"}]},{"name":"Geranium","children":[{"name":"Geranium pratense"},{"name":"Geranium pusillum"},{"name":"Geranium pyrenaicum"},{"name":"Geranium sylvaticum"}]}]}]},{"name":"Lamiales","children":[{"name":"Lamiaceae","children":[{"name":"Ajuga","children":[{"name":"Ajuga reptans"}]},{"name":"Lamium","children":[{"name":"Lamium album"},{"name":"Lamium purpureum"}]},{"name":"Prunella","children":[{"name":"Prunella sp"}]},{"name":"Thymus","children":[{"name":"Thymus pulegioides"}]}]},{"name":"Orobanchaceae","children":[{"name":"Rhinanthus","children":[{"name":"Rhinanthus aggr."}]}]},{"name":"Plantaginaceae","children":[{"name":"Linaria","children":[{"name":"Linaria vulgaris"}]},{"name":"Plantago","children":[{"name":"Plantago lanceolata"},{"name":"Plantago major"},{"name":"Plantago media"}]},{"name":"Veronica","children":[{"name":"Veronica arvensis"},{"name":"Veronica chamaedrys"},{"name":"Veronica filiformis"},{"name":"Veronica hederifolia"}]}]}]},{"name":"Malpighiales","children":[{"name":"Euphorbiaceae","children":[{"name":"Euphorbia","children":[{"name":"Euphorbia cyparissias"},{"name":"Euphorbia verrucosa"}]}]},{"name":"Violaceae","children":[{"name":"Viola","children":[{"name":"Viola hirta"}]}]}]},{"name":"Malvales","children":[{"name":"Cistaceae","children":[{"name":"Helianthemum","children":[{"name":"Helianthemum nummularium"}]}]}]},{"name":"Myrtales","children":[{"name":"Onagraceae","children":[{"name":"Epilobium","children":[{"name":"Epilobium tetragonum"}]}]}]},{"name":"Ranunculales","children":[{"name":"Ranunculaceae","children":[{"name":"Ranunculus","children":[{"name":"Ranunculus acris"},{"name":"Ranunculus bulbosus"},{"name":"Ranunculus ficaria"},{"name":"Ranunculus repens"}]}]}]},{"name":"Rosales","children":[{"name":"Rosaceae","children":[{"name":"Agrimonia","children":[{"name":"Agrimonia eupatoria"}]},{"name":"Alchemilla","children":[{"name":"Alchemilla vulgaris_aggr."}]},{"name":"Crataegus","children":[{"name":"Crataegus sp"}]},{"name":"Filipendula","children":[{"name":"Filipendula ulmaria"}]},{"name":"Fragaria","children":[{"name":"Fragaria vesca"},{"name":"Fragaria viridis"}]},{"name":"Potentilla","children":[{"name":"Potentilla anserina"},{"name":"Potentilla reptans"},{"name":"Potentilla verna_aggr."}]},{"name":"Sanguisorba","children":[{"name":"Sanguisorba minor"}]}]},{"name":"Urticaceae","children":[{"name":"Urtica","children":[{"name":"Urtica dioica"}]}]}]},{"name":"Solanales","children":[{"name":"Convolvulaceae","children":[{"name":"Convolvulus","children":[{"name":"Convolvulus arvensis"}]}]}]}]}]};
+const root = d3.hierarchy(data);
+
+const svg = d3.select("#tree").append("svg")
+.attr("width","100%")
+.attr("height","100%");
+
+const g = svg.append("g");
+
+svg.call(d3.zoom()
+.scaleExtent([0.2,3])
+.on("zoom",(event)=>g.attr("transform",event.transform)));
+
+function update(){
+
+const tree = d3.tree().nodeSize([25,150]);
+tree(root);
+
+const nodes = root.descendants();
+const links = root.links();
+
+const link = g.selectAll(".link")
+.data(links,d=>d.target.data.name + d.source.data.name);
+
+link.enter().append("path")
+.attr("class","link")
+.merge(link)
+.attr("d",d3.linkHorizontal().x(d=>d.y).y(d=>d.x));
+
+link.exit().remove();
+
+const node = g.selectAll(".node")
+.data(nodes,d=>d.data.name + d.depth);
+
+const nodeEnter = node.enter().append("g")
+.attr("class","node")
+.on("click",(event,d)=>{
+
+// leaf = species
+if(!d.children && !d._children){
+ loadImages(d.data.name);
+ return;
+}
+
+// collapse logic
+if(d.children){
+ d._children = d.children;
+ d.children = null;
+}else{
+ d.children = d._children;
+ d._children = null;
+}
+
+update();
+
+});
+
+nodeEnter.append("circle").attr("r",4);
+
+nodeEnter.append("text")
+.attr("dy",3)
+.attr("x",8)
+.text(d=>d.data.name);
+
+nodeEnter.merge(node)
+.attr("transform",d=>`translate(${d.y},${d.x})`);
+
+node.exit().remove();
+
+}
+
+function loadImages(name){
+
+fetch("https://api.inaturalist.org/v1/observations?taxon_name="
++ encodeURIComponent(name)
++ "&quality_grade=research&photos=true&place_id=7207&per_page=6&captive=false")
+.then(r=>r.json())
+.then(d=>{
+
+let div=document.getElementById("viewer");
+div.innerHTML="<h3>"+name+"</h3>";
+
+d.results.forEach(o=>{
+ if(o.photos.length>0){
+   let url=o.photos[0].url.replace("square","medium");
+   div.innerHTML+=`<img src="${url}">`;
+ }
+})
+
+})
+
+}
+
+update();
+
+</script>
+</body>
+</html>
+
